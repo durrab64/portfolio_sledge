@@ -4,651 +4,608 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08070B" />
   <meta name="description"
-    content="Muhammad Durrab – Creative Designer & Video Editor with 6+ years of experience in YouTube thumbnails, branding, and motion graphics." />
+    content="SLEDGE is the independent creative practice of Muhammad Durrab — YouTube thumbnails, brand visuals, photo manipulation, motion graphics and short-form video editing. Beyond the frame." />
+  <meta name="author" content="Muhammad Durrab" />
   <meta name="keywords"
-    content="Muhammad Durrab, graphic designer, video editor, YouTube thumbnails, branding, motion graphics, freelancer" />
-  <meta property="og:title" content="Muhammad Durrab | Creative Designer & Video Editor" />
-  <meta property="og:description"
-    content="Transforming Ideas into High-Impact Visual Experiences. 6+ years of professional design and editing." />
+    content="SLEDGE, Muhammad Durrab, creative designer, video editor, YouTube thumbnails, branding, motion graphics, photo manipulation" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://portfolio-sledge.vercel.app/" />
+
+  <meta property="og:site_name" content="SLEDGE" />
   <meta property="og:type" content="website" />
-  <title>Muhammad Durrab | Creative Designer & Video Editor</title>
+  <meta property="og:url" content="https://portfolio-sledge.vercel.app/" />
+  <meta property="og:title" content="SLEDGE — Beyond the Frame" />
+  <meta property="og:description"
+    content="Visual design, motion and digital artistry by Muhammad Durrab. Thumbnails, brand visuals, photo manipulation and short-form edits." />
+  <meta property="og:image" content="https://portfolio-sledge.vercel.app/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SLEDGE — Beyond the frame, by Muhammad Durrab" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SLEDGE — Beyond the Frame" />
+  <meta name="twitter:description"
+    content="Visual design, motion and digital artistry by Muhammad Durrab. Beyond the frame." />
+  <meta name="twitter:image" content="https://portfolio-sledge.vercel.app/og-cover.png" />
+  <meta name="twitter:image:alt" content="SLEDGE — Beyond the frame, by Muhammad Durrab" />
+
+  <title>SLEDGE — Beyond the Frame | Creative Design &amp; Video Editing</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://res.cloudinary.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo">
-        <span class="logo-text">MD</span>
-        <span class="logo-dot"></span>
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="brand">
+        <span class="brand__mark">SLEDGE</span>
+        <span class="brand__sub">Beyond the frame</span>
       </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-        <li><a href="#services" class="nav-link">Services</a></li>
-        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-      <a href="#contact" class="nav-cta btn-primary">Hire Me</a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
+
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#home" class="nav__link is-active">Home</a>
+        <a href="#tools" class="nav__link">Tools</a>
+        <a href="#work" class="nav__link">Work</a>
+        <a href="#expertise" class="nav__link">Expertise</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#contact" class="nav__link">Contact</a>
+        <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
+
+        <div class="nav__mobile-foot">
+          <a href="mailto:mhdurrabrehan@gmail.com">mhdurrabrehan@gmail.com</a>
+          <div class="nav__mobile-socials">
+            <a href="https://youtube.com/@sledgex_vortx_edits?si=CzVMvuZgV530bT7f" target="_blank"
+              rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.instagram.com/tt_sledge/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.linkedin.com/in/muhammad-durrab-rehan-07b334328/" target="_blank"
+              rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </nav>
+
+      <a href="#contact" class="nav__cta">Let's talk <span aria-hidden="true">↗</span></a>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks"
+        aria-label="Open menu">
+        <span></span>
+        <span></span>
       </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="home">
-    <canvas id="particleCanvas"></canvas>
-    <div class="hero-glow hero-glow-1"></div>
-    <div class="hero-glow hero-glow-2"></div>
-    <div class="hero-content reveal-up">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        Available for Freelance
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__atmosphere" aria-hidden="true">
+        <span class="hero__orb"></span>
+        <span class="hero__ring hero__ring--1"></span>
+        <span class="hero__ring hero__ring--2"></span>
+        <span class="hero__dust"></span>
       </div>
-      <h1 class="hero-name">Muhammad<br /><span class="gradient-text">Durrab</span></h1>
-      <p class="hero-title">Creative Designer &amp; Video Editor</p>
-      <p class="hero-tagline">"Transforming Ideas into High-Impact Visual Experiences."</p>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num">6+</span>
-          <span class="stat-label">Years Experience</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">200+</span>
-          <span class="stat-label">Projects Done</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">12+</span>
-          <span class="stat-label">Happy Clients</span>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <a href="#portfolio" class="btn-primary">
-          <i class="fas fa-eye"></i> View Portfolio
-        </a>
-        <a href="#contact" class="btn-outline">
-          <i class="fas fa-paper-plane"></i> Hire Me
-        </a>
-        <a href="resume/Durrab%20Rehan%20cv.pdf" class="btn-resume" id="downloadResumeBtn" download="Durrab_Rehan_CV.pdf" aria-label="Download Resume">
-          <i class="fas fa-download"></i>
-          <span>Download Resume</span>
-          <span class="btn-resume-shine"></span>
-        </a>
-      </div>
-    </div>
-    <div class="hero-scroll-indicator">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
-    </div>
-  </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">Who I Am</span>
-        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-image-wrap reveal-left">
-          <div class="about-image-card">
-            <div class="about-avatar">
-              <img src="https://res.cloudinary.com/dsmoqcyx/image/upload/f_auto,q_auto/puh.jpg" onerror="this.onerror=null; this.src='puh.jpg';" alt="Muhammad Durrab" class="avatar-photo" />
-              <div class="avatar-ring"></div>
-              <div class="avatar-glow"></div>
-            </div>
-            <div class="about-badges">
-              <div class="about-badge glass-card">
-                <i class="fas fa-palette"></i>
-                <span>Graphic Design</span>
-              </div>
-              <div class="about-badge glass-card">
-                <i class="fas fa-film"></i>
-                <span>Video Editing</span>
-              </div>
-              <div class="about-badge glass-card">
-                <i class="fas fa-wand-magic-sparkles"></i>
-                <span>Motion Graphics</span>
-              </div>
-            </div>
-          </div>
+      <div class="hero__inner">
+        <div class="hero__topline">
+          <span class="eyebrow">Independent creative practice</span>
+          <span class="availability"><span class="availability__dot"></span> Available for freelance work</span>
         </div>
-        <div class="about-content reveal-right">
-          <h3 class="about-heading">Crafting Visuals That <span class="gradient-text">Command Attention</span></h3>
-          <p class="about-text">
-            With over <strong>6 years of hands-on experience</strong>, I've built a reputation for creating visuals that
-            don't just look good — they convert, engage, and elevate brands.
-          </p>
-          <p class="about-text">
-            I specialize in <strong>YouTube thumbnails</strong> that drive clicks, <strong>brand identities</strong>
-            that tell compelling stories, <strong>social media creatives</strong> that stop the scroll, and
-            <strong>motion graphics</strong> that breathe life into ideas. Every pixel I place is intentional — rooted
-            in strategy, storytelling, and an eye for detail that sets the work apart.
-          </p>
-          <p class="about-text">
-            Whether you're a content creator, startup, or established brand — I'll help you communicate your value
-            visually, with precision and power.
-          </p>
-          <div class="about-highlights">
-            <div class="highlight-item">
-              <i class="fas fa-check-circle"></i>
-              <span>Engagement-driven visual strategy</span>
-            </div>
-            <div class="highlight-item">
-              <i class="fas fa-check-circle"></i>
-              <span>Deep attention to detail and brand consistency</span>
-            </div>
-            <div class="highlight-item">
-              <i class="fas fa-check-circle"></i>
-              <span>Fast turnaround with premium quality output</span>
-            </div>
-            <div class="highlight-item">
-              <i class="fas fa-check-circle"></i>
-              <span>Storytelling-first approach to every project</span>
-            </div>
-          </div>
-          <a href="#contact" class="btn-primary" style="margin-top: 2rem; display: inline-flex;">
-            <i class="fas fa-rocket"></i> Let's Work Together
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section class="section skills" id="skills">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">Expertise</span>
-        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
-        <p class="section-subtitle">Tools and techniques I've mastered over 6+ years of professional work.</p>
-      </div>
-      <div class="skills-grid">
-        <div class="skills-bars reveal-left">
-          <div class="skill-item" data-progress="95">
-            <div class="skill-header">
-              <div class="skill-name">
-                <i class="skill-icon photoshop-icon">Ps</i>
-                Adobe Photoshop
-              </div>
-              <span class="skill-percent">95%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="95"></div>
-            </div>
-          </div>
-          <div class="skill-item" data-progress="90">
-            <div class="skill-header">
-              <div class="skill-name">
-                <i class="skill-icon illustrator-icon">Ai</i>
-                Adobe Illustrator
-              </div>
-              <span class="skill-percent">90%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="90"></div>
-            </div>
-          </div>
-          <div class="skill-item" data-progress="88">
-            <div class="skill-header">
-              <div class="skill-name">
-                <i class="skill-icon aftereffects-icon">Ae</i>
-                Adobe After Effects
-              </div>
-              <span class="skill-percent">88%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="88"></div>
-            </div>
-          </div>
-          <div class="skill-item" data-progress="98">
-            <div class="skill-header">
-              <div class="skill-name">
-                <i class="skill-icon thumb-icon"><i class="fas fa-image"></i></i>
-                Thumbnail Design
-              </div>
-              <span class="skill-percent">98%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="98"></div>
-            </div>
-          </div>
-          <div class="skill-item" data-progress="85">
-            <div class="skill-header">
-              <div class="skill-name">
-                <i class="skill-icon branding-icon"><i class="fas fa-fingerprint"></i></i>
-                Branding &amp; Visual Identity
-              </div>
-              <span class="skill-percent">85%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="85"></div>
-            </div>
-          </div>
-          <div class="skill-item" data-progress="87">
-            <div class="skill-header">
-              <div class="skill-name">
-                <i class="skill-icon motion-icon"><i class="fas fa-video"></i></i>
-                Motion Graphics &amp; Video Editing
-              </div>
-              <span class="skill-percent">87%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="87"></div>
-            </div>
-          </div>
-        </div>
-        <div class="skills-cards reveal-right">
-          <div class="skill-card glass-card">
-            <div class="skill-card-icon" style="background: linear-gradient(135deg, #00c6fb, #005bea);">Ps</div>
-            <h4>Photo Manipulation</h4>
-            <p>Advanced compositing, retouching, and creative imagery that captivates.</p>
-          </div>
-          <div class="skill-card glass-card">
-            <div class="skill-card-icon" style="background: linear-gradient(135deg, #f7971e, #ffd200);">Ai</div>
-            <h4>Vector Artistry</h4>
-            <p>Scalable, crisp logos, icons and illustrations for every brand.</p>
-          </div>
-          <div class="skill-card glass-card">
-            <div class="skill-card-icon" style="background: linear-gradient(135deg, #9c27b0, #6200ea);">Ae</div>
-            <h4>Motion &amp; Animation</h4>
-            <p>Fluid animations and motion graphics that bring stories to life.</p>
-          </div>
-          <div class="skill-card glass-card">
-            <div class="skill-card-icon" style="background: linear-gradient(135deg, #e91e63, #ff5722);">
-              <i class="fas fa-fire"></i>
-            </div>
-            <h4>Thumbnail Mastery</h4>
-            <p>Click-worthy thumbnails engineered for maximum YouTube CTR.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <h1 class="hero__word">SLEDGE<span class="hero__word-dot" aria-hidden="true"></span></h1>
 
-  <!-- ============ PORTFOLIO ============ -->
-  <section class="section portfolio" id="portfolio">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">My Work</span>
-        <h2 class="section-title">Featured <span class="gradient-text">Portfolio</span></h2>
-        <p class="section-subtitle">A curated selection of projects that define my craft.</p>
-      </div>
-      <div class="portfolio-filters reveal-up">
-        <button class="filter-btn active" data-filter="all" id="filterAll">All</button>
-        <button class="filter-btn" data-filter="thumbnail" id="filterThumbnail">Thumbnails</button>
-        <button class="filter-btn" data-filter="shorts" id="filterShorts">
-          <i class="fab fa-youtube"></i> YouTube Shorts
-        </button>
-        <button class="filter-btn" data-filter="instagram" id="filterInstagram">
-          <i class="fab fa-instagram"></i> Instagram
-        </button>
-        <button class="filter-btn" data-filter="branding" id="filterBranding">Branding</button>
-        <button class="filter-btn" data-filter="motion" id="filterMotion">Motion</button>
-      </div>
-      <div class="portfolio-grid" id="portfolioGrid">
-        <!-- Cards are rendered by script.js via portfolioData in script.js -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
-  <section class="section services" id="services">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">What I Offer</span>
-        <h2 class="section-title">My <span class="gradient-text">Services</span></h2>
-        <p class="section-subtitle">End-to-end creative services designed to elevate your brand.</p>
-      </div>
-      <div class="services-grid">
-        <div class="service-card glass-card reveal-up">
-          <div class="service-icon">
-            <i class="fas fa-image"></i>
-          </div>
-          <h3>YouTube Thumbnail Design</h3>
-          <p>Click-optimized thumbnails built with psychology and visual hierarchy in mind. Every thumbnail is designed
-            to maximize your CTR and attract the right audience to your content. From gaming thumbnails that capture
-            intense moments to professional content that demands attention — I create designs that stop the scroll
-            and drive engagement.</p>
-          <div class="service-tag">Most Popular</div>
-        </div>
-        <div class="service-card glass-card reveal-up">
-          <div class="service-icon">
-            <i class="fas fa-fingerprint"></i>
-          </div>
-          <h3>Brand Identity Design</h3>
-          <p>From logo design to complete visual systems — I craft brand identities that communicate your values clearly
-            and leave a lasting impression across every touchpoint.</p>
-        </div>
-        <div class="service-card glass-card reveal-up">
-          <div class="service-icon">
-            <i class="fab fa-instagram"></i>
-          </div>
-          <h3>Social Media Graphics</h3>
-          <p>Scroll-stopping social media visuals tailored for Instagram, YouTube, Twitter, and more. Consistent,
-            branded, and crafted to drive engagement and follower growth.</p>
-        </div>
-        <div class="service-card glass-card reveal-up">
-          <div class="service-icon">
-            <i class="fas fa-film"></i>
-          </div>
-          <h3>Motion Graphics &amp; Video Editing</h3>
-          <p>Dynamic motion graphics and polished video edits that elevate your content. From animated intros to full
-            video production — I bring your footage to life.</p>
-        </div>
-        <div class="service-card glass-card reveal-up">
-          <div class="service-icon">
-            <i class="fas fa-wand-magic-sparkles"></i>
-          </div>
-          <h3>Custom Visual Content Creation</h3>
-          <p>Bespoke visual content tailored specifically to your goals. Whether for ads, events, or campaigns — I
-            deliver premium custom visuals that command attention.</p>
-        </div>
-        <div class="service-card glass-card reveal-up service-card-cta">
-          <div class="service-cta-content">
-            <h3>Have a Custom Project?</h3>
-            <p>Let's discuss your specific needs and create something extraordinary together.</p>
-            <a href="#contact" class="btn-primary">
-              <i class="fas fa-rocket"></i> Get in Touch
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ TESTIMONIALS ============ -->
-  <section class="section testimonials" id="testimonials">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">Client Words</span>
-        <h2 class="section-title">What Clients <span class="gradient-text">Say</span></h2>
-        <p class="section-subtitle">Real feedback from real people I've worked with.</p>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial-card glass-card reveal-up">
-          <div class="testimonial-stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-              class="fas fa-star"></i><i class="fas fa-star"></i>
-          </div>
-          <p class="testimonial-text">"Muhammad's thumbnail designs are absolutely incredible! He captured the essence
-            of my gaming content perfectly. The attention to detail and the way he makes thumbnails pop really helps
-            with click-through rates. Highly recommend his work!"</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">AI</div>
-            <div class="author-info">
-              <strong>Ali Qamar Idress</strong>
-              <span>Gaming Content Creator</span>
+        <div class="hero__bottom">
+          <div class="hero__lead">
+            <p class="hero__tagline"><em>Beyond</em> the frame.</p>
+            <p class="hero__intro">Visual design, motion and digital artistry for creators and brands that want to be
+              remembered.</p>
+            <div class="hero__actions">
+              <a href="#work" class="btn btn--solid">Explore work <span aria-hidden="true">↓</span></a>
+              <a href="#contact" class="btn btn--ghost">Let's talk <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-        </div>
-        <div class="testimonial-card glass-card reveal-up">
-          <div class="testimonial-stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-              class="fas fa-star"></i><i class="fas fa-star"></i>
-          </div>
-          <p class="testimonial-text">"Working with Muhammad on my thumbnails was a game-changer. His creative vision
-            and understanding of what makes thumbnails effective is outstanding. My channel's growth has been amazing
-            since using his designs. Professional and talented!"</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">TB</div>
-            <div class="author-info">
-              <strong>TK Babar Ali</strong>
-              <span>YouTube Gaming Creator</span>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card glass-card reveal-up">
-          <div class="testimonial-stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-              class="fas fa-star"></i><i class="fas fa-star"></i>
-          </div>
-          <p class="testimonial-text">"Muhammad's thumbnail work is top-notch! He has an amazing eye for design and
-            knows exactly how to make thumbnails that attract viewers. The quality and creativity he brings to each
-            project is exceptional. Great to work with!"</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">DS</div>
-            <div class="author-info">
-              <strong>Dawood Sikandar</strong>
-              <span>Content Creator</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">Get In Touch</span>
-        <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
-        <p class="section-subtitle">"Let's build something impactful together."</p>
+          <div class="hero__aside">
+            <span class="hero__index">Portfolio / Vol. 01</span>
+            <p>Thumbnails · Brand visuals · Motion · Short-form edits</p>
+            <a class="hero__scroll" href="#work"><span class="hero__scroll-line" aria-hidden="true"></span> Scroll to
+              the work</a>
+          </div>
+        </div>
       </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal-left">
-          <h3>Ready to start your project?</h3>
-          <p>Whether you have a clear vision or just an idea — I'm here to help you bring it to life. Reach out and
-            let's make something remarkable.</p>
-          <div class="contact-details">
-            <div class="contact-detail-item">
-              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+    </section>
+
+    <!-- ============ TOOLS & WORKFLOW ============ -->
+    <section class="section tools" id="tools" aria-labelledby="toolsTitle">
+      <div class="container-wide">
+        <header class="section-head tools__head">
+          <div class="section-head__meta">
+            <span class="eyebrow">00 / Tools &amp; workflow</span>
+            <span class="section-head__note">The kit behind the frame</span>
+          </div>
+          <h2 class="section-title" id="toolsTitle">Tools &amp; <em>workflow.</em></h2>
+          <p class="section-lede">The tools behind the visuals, edits and ideas.</p>
+        </header>
+      </div>
+
+      <div class="marquee" id="toolsMarquee">
+        <div class="marquee__track" id="toolsTrack">
+          <ul class="marquee__group">
+            <li class="tool" tabindex="0">
+              <img class="tool__logo" src="assets/tools/photoshop.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+              <span class="tool__name">Adobe Photoshop</span>
+            </li>
+            <li class="tool" tabindex="0">
+              <img class="tool__logo" src="assets/tools/illustrator.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+              <span class="tool__name">Adobe Illustrator</span>
+            </li>
+            <li class="tool" tabindex="0">
+              <img class="tool__logo" src="assets/tools/figma.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+              <span class="tool__name">Figma</span>
+            </li>
+            <li class="tool" tabindex="0">
+              <img class="tool__logo" src="assets/tools/canva.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+              <span class="tool__name">Canva</span>
+            </li>
+            <li class="tool" tabindex="0">
+              <img class="tool__logo" src="assets/tools/aftereffects.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+              <span class="tool__name">Adobe After Effects</span>
+            </li>
+            <li class="tool" tabindex="0">
+              <img class="tool__logo" src="assets/tools/premierepro.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+              <span class="tool__name">Adobe Premiere Pro</span>
+            </li>
+            <li class="tool" tabindex="0">
+              <img class="tool__logo" src="assets/tools/chatgpt.svg" alt="" width="30" height="30" loading="lazy" decoding="async" />
+              <span class="tool__name">ChatGPT</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section work" id="work">
+      <div class="container-wide">
+        <header class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow">01 / Selected work</span>
+            <span class="section-head__note" id="workNote">The archive</span>
+          </div>
+          <h2 class="section-title">The <em>work</em>, beyond the frame.</h2>
+          <p class="section-lede">A curated archive of thumbnails, social graphics, brand systems, motion and
+            short-form edits. Every piece is made to hold attention.</p>
+        </header>
+
+        <div class="filters" id="filters" role="group" aria-label="Filter work">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All work
+            <span class="filter__count" data-count="all"></span></button>
+          <button class="filter" type="button" data-filter="thumbnails" aria-pressed="false">Thumbnails
+            <span class="filter__count" data-count="thumbnails"></span></button>
+          <button class="filter" type="button" data-filter="graphics" aria-pressed="false">Posters / Social
+            <span class="filter__count" data-count="graphics"></span></button>
+          <button class="filter" type="button" data-filter="branding" aria-pressed="false">Branding
+            <span class="filter__count" data-count="branding"></span></button>
+          <button class="filter" type="button" data-filter="motion" aria-pressed="false">Motion Graphics
+            <span class="filter__count" data-count="motion"></span></button>
+          <button class="filter" type="button" data-filter="video" aria-pressed="false">Video Editing
+            <span class="filter__count" data-count="video"></span></button>
+        </div>
+
+        <div class="work-grid" id="workGrid"></div>
+        <p class="sr-only" id="workStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ EXPERTISE ============ -->
+    <section class="section expertise" id="expertise">
+      <div class="container-wide">
+        <header class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow">02 / Expertise</span>
+            <span class="section-head__note">Composition over percentages</span>
+          </div>
+        </header>
+
+        <div class="expertise__grid">
+          <div class="expertise__intro">
+            <h2 class="section-title">Built on <em>composition</em>, not percentages.</h2>
+            <p class="expertise__lede">I work where design, image-making and motion meet: the frame that stops a
+              scroll, the edit that gives it rhythm, the identity that makes it recognisable.</p>
+
+            <div class="tools">
+              <span class="tools__label">Toolkit</span>
+              <ul class="tools__list">
+                <li>Adobe Photoshop</li>
+                <li>Adobe Illustrator</li>
+                <li>Adobe After Effects</li>
+              </ul>
+            </div>
+          </div>
+
+          <ol class="capabilities">
+            <li class="capability">
+              <span class="capability__num">01</span>
               <div>
-                <span class="contact-label">Email</span>
-                <span class="contact-value">mhdurrabrehan@gmail.com</span>
+                <h3>YouTube Thumbnail Design</h3>
+                <p>Readable at a glance, with a clear focal point and a reason to click.</p>
               </div>
-            </div>
-            <div class="contact-detail-item">
-              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            </li>
+            <li class="capability">
+              <span class="capability__num">02</span>
               <div>
-                <span class="contact-label">Location</span>
-                <span class="contact-value">Pakistan – Available Worldwide</span>
+                <h3>Visual Composition</h3>
+                <p>Hierarchy, contrast and negative space used with intent.</p>
               </div>
-            </div>
-            <div class="contact-detail-item">
-              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            </li>
+            <li class="capability">
+              <span class="capability__num">03</span>
               <div>
-                <span class="contact-label">Response Time</span>
-                <span class="contact-value">Within 24 Hours</span>
+                <h3>Photo Manipulation</h3>
+                <p>Compositing, retouching and image-building that feels seamless.</p>
               </div>
-            </div>
-          </div>
-          <div class="social-links">
-            <a href="https://youtube.com/@sledgex_vortx_edits?si=CzVMvuZgV530bT7f" class="social-link"
-              aria-label="YouTube">
-
-              <i class="fab fa-youtube"></i>
-            </a>
-            <a href="https://www.instagram.com/tt_sledge/" class="social-link" aria-label="Instagram">
-
-              <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/muhammad-durrab-rehan-07b334328/" class="social-link"
-              aria-label="LinkedIn">
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="https://www.fiverr.com/muhammad_durrab/buying?source=avatar_menu_profile" class="social-link"
-              aria-label="Fiverr">
-              <i class="fas fa-f"></i>
-            </a>
-          </div>
-        </div>
-        <div class="contact-form-wrap reveal-right">
-          <form class="contact-form glass-card" id="contactForm">
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <div class="input-wrap">
-                <i class="fas fa-user"></i>
-                <input type="text" id="name" name="name" placeholder="e.g. John Smith" required />
+            </li>
+            <li class="capability">
+              <span class="capability__num">04</span>
+              <div>
+                <h3>Branding &amp; Visual Identity</h3>
+                <p>Coherent visual systems that hold together across touchpoints.</p>
               </div>
-            </div>
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <div class="input-wrap">
-                <i class="fas fa-envelope"></i>
-                <input type="email" id="email" name="email" placeholder="e.g. john@example.com" required />
+            </li>
+            <li class="capability">
+              <span class="capability__num">05</span>
+              <div>
+                <h3>Social Media Design</h3>
+                <p>Posters and graphics shaped for the feed without losing their edge.</p>
               </div>
-            </div>
-            <div class="form-group">
-              <label for="service">Service Needed</label>
-              <div class="input-wrap select-wrap">
-                <i class="fas fa-layer-group"></i>
-                <select id="service" name="service">
-                  <option value="">Select a service...</option>
-                  <option>YouTube Thumbnail Design</option>
-                  <option>Brand Identity Design</option>
-                  <option>Social Media Graphics</option>
-                  <option>Motion Graphics & Video Editing</option>
-                  <option>Custom Visual Content Creation</option>
-                  <option>Other / Not Sure</option>
-                </select>
+            </li>
+            <li class="capability">
+              <span class="capability__num">06</span>
+              <div>
+                <h3>Short-form Video Editing</h3>
+                <p>Pacing, transitions and sound-aware cuts built for vertical video.</p>
               </div>
-            </div>
-            <div class="form-group">
-              <label for="message">Your Message</label>
-              <div class="input-wrap textarea-wrap">
-                <i class="fas fa-comment"></i>
-                <textarea id="message" name="message" placeholder="Tell me about your project, goals, and timeline..."
-                  rows="5" required></textarea>
+            </li>
+            <li class="capability">
+              <span class="capability__num">07</span>
+              <div>
+                <h3>Motion Graphics</h3>
+                <p>Typography, effects and animation that give a still frame momentum.</p>
               </div>
-            </div>
-            <button type="submit" class="btn-primary btn-full" id="submitBtn">
-              <i class="fas fa-paper-plane"></i>
-              <span>Send Message</span>
-            </button>
-            <div class="form-success" id="formSuccess">
-              <i class="fas fa-check-circle"></i>
-              <span>Message sent! I'll get back to you within 24 hours.</span>
-            </div>
-          </form>
+            </li>
+            <li class="capability">
+              <span class="capability__num">08</span>
+              <div>
+                <h3>Digital Art Direction</h3>
+                <p>A consistent eye across an entire set of visuals, not just one image.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container-wide about__grid">
+        <figure class="about__portrait">
+          <div class="about__frame">
+            <img src="https://res.cloudinary.com/dsmoqcyx/image/upload/f_auto,q_auto/puh.jpg"
+              onerror="this.onerror=null; this.src='puh.jpg';"
+              alt="Portrait of Muhammad Durrab, the designer and editor behind SLEDGE" loading="lazy"
+              decoding="async" />
+          </div>
+          <figcaption>
+            <span>Muhammad Durrab</span>
+            <span>Designer / Editor</span>
+          </figcaption>
+        </figure>
+
+        <div class="about__copy">
+          <span class="eyebrow">03 / About</span>
+          <h2 class="section-title">A quiet signature on <em>loud</em> work.</h2>
+          <p>SLEDGE is an independent creative practice built around one idea: the frame is only the beginning.
+            The real work is what happens after someone stops scrolling.</p>
+          <p>I'm Muhammad Durrab, a designer and video editor based in Pakistan and working worldwide. For the past
+            six years I've been making thumbnails, social graphics, brand visuals and short-form edits for creators
+            and small brands. My approach is simple: understand the story first, then build the image that carries
+            it.</p>
+          <p>I care about restraint, contrast and the small decisions that most people never notice but everyone
+            feels. A cleaner cut. A better silhouette. One fewer element. That is where the work becomes memorable.
+          </p>
+          <p>If you're a creator, a small brand or a team with a story to tell, I can help you shape how it looks.</p>
+
+          <div class="about__links">
+            <a class="text-link" href="resume/Durrab%20Rehan%20cv.pdf" download="Durrab_Rehan_CV.pdf">Download
+              resume <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services">
+      <div class="container-wide">
+        <header class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow">04 / Services</span>
+            <span class="section-head__note">Selected engagements</span>
+          </div>
+          <h2 class="section-title">What I can <em>make</em> for you.</h2>
+        </header>
+
+        <ol class="service-list">
+          <li class="service">
+            <span class="service__num">01</span>
+            <div class="service__body">
+              <h3>YouTube Thumbnail Design</h3>
+              <p>Thumbnails built around a single, readable idea: strong subject, clear hierarchy and a reason to
+                click.</p>
+            </div>
+            <a class="service__action" href="#contact" aria-label="Start a YouTube thumbnail project">Start a project
+              <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="service">
+            <span class="service__num">02</span>
+            <div class="service__body">
+              <h3>Promotional Posters &amp; Social Graphics</h3>
+              <p>Posters, announcements and feed-ready graphics that stay on-brand and stop the scroll.</p>
+            </div>
+            <a class="service__action" href="#contact" aria-label="Start a poster or social graphic project">Start a
+              project <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="service">
+            <span class="service__num">03</span>
+            <div class="service__body">
+              <h3>Photo Editing &amp; Manipulation</h3>
+              <p>Compositing, retouching and colour work that makes an image feel intentional rather than edited.</p>
+            </div>
+            <a class="service__action" href="#contact" aria-label="Start a photo editing project">Start a project
+              <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="service">
+            <span class="service__num">04</span>
+            <div class="service__body">
+              <h3>Short-form Video Editing</h3>
+              <p>Vertical edits with considered pacing, transitions and motion that serve the story.</p>
+            </div>
+            <a class="service__action" href="#contact" aria-label="Start a short-form video project">Start a project
+              <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="service">
+            <span class="service__num">05</span>
+            <div class="service__body">
+              <h3>Motion Graphics</h3>
+              <p>Animated typography, effects and transitions that give a frame somewhere to go.</p>
+            </div>
+            <a class="service__action" href="#contact" aria-label="Start a motion graphics project">Start a project
+              <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="service">
+            <span class="service__num">06</span>
+            <div class="service__body">
+              <h3>Branding &amp; Custom Visual Content</h3>
+              <p>Identity pieces and bespoke visuals for campaigns, channels and small brands.</p>
+            </div>
+            <a class="service__action" href="#contact" aria-label="Start a branding project">Start a project
+              <span aria-hidden="true">↗</span></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section testimonials" id="testimonials">
+      <div class="container-wide">
+        <header class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow">05 / Client words</span>
+            <span class="section-head__note">Kept deliberately short</span>
+          </div>
+          <h2 class="section-title">Words from <em>the work.</em></h2>
+        </header>
+
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote>Muhammad's thumbnail designs are absolutely incredible! He captured the essence of my gaming
+              content perfectly. The attention to detail and the way he makes thumbnails pop really helps with
+              click-through rates. Highly recommend his work!</blockquote>
+            <figcaption>
+              <span class="quote__name">Ali Qamar Idress</span>
+              <span class="quote__role">Gaming content creator</span>
+            </figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>Working with Muhammad on my thumbnails was a game-changer. His creative vision and
+              understanding of what makes thumbnails effective is outstanding. My channel's growth has been amazing
+              since using his designs. Professional and talented!</blockquote>
+            <figcaption>
+              <span class="quote__name">TK Babar Ali</span>
+              <span class="quote__role">YouTube gaming creator</span>
+            </figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>Muhammad's thumbnail work is top-notch! He has an amazing eye for design and knows exactly how
+              to make thumbnails that attract viewers. The quality and creativity he brings to each project is
+              exceptional. Great to work with!</blockquote>
+            <figcaption>
+              <span class="quote__name">Dawood Sikandar</span>
+              <span class="quote__role">Content creator</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container-wide contact__grid">
+        <div class="contact__intro">
+          <span class="eyebrow">06 / Contact</span>
+          <h2 class="section-title">Let's make the next frame <em>matter.</em></h2>
+          <p>Tell me what you're making, who it's for and where you want it to land. I'll reply with a clear next
+            step.</p>
+
+          <a class="contact__email" href="mailto:mhdurrabrehan@gmail.com">mhdurrabrehan@gmail.com</a>
+
+          <div class="contact__meta">
+            <span>Pakistan · Working worldwide</span>
+            <span>Remote-first</span>
+          </div>
+
+          <div class="socials">
+            <a class="social" href="https://youtube.com/@sledgex_vortx_edits?si=CzVMvuZgV530bT7f" target="_blank"
+              rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+            <a class="social" href="https://www.instagram.com/tt_sledge/" target="_blank"
+              rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+            <a class="social" href="https://www.linkedin.com/in/muhammad-durrab-rehan-07b334328/" target="_blank"
+              rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <form class="form" id="contactForm" action="mailto:mhdurrabrehan@gmail.com" method="post" enctype="text/plain"
+          novalidate>
+          <div class="field">
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required
+              aria-describedby="nameError" />
+            <p class="field__error" id="nameError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required
+              aria-describedby="emailError" />
+            <p class="field__error" id="emailError" role="alert"></p>
+          </div>
+
+          <div class="field field--select">
+            <label for="service">Service</label>
+            <select id="service" name="service">
+              <option value="">Select a service (optional)</option>
+              <option>YouTube Thumbnail Design</option>
+              <option>Promotional Poster / Social Graphic</option>
+              <option>Photo Editing / Manipulation</option>
+              <option>Short-form Video Editing</option>
+              <option>Motion Graphics</option>
+              <option>Branding / Custom Visual Content</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="What are you making, and what do you need?"
+              required aria-describedby="messageError"></textarea>
+            <p class="field__error" id="messageError" role="alert"></p>
+          </div>
+
+          <button type="submit" class="btn btn--solid btn--full" id="submitBtn">
+            <span class="btn__label">Send message</span>
+            <span class="btn__arrow" aria-hidden="true">↗</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+
+          <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#home" class="nav-logo">
-            <span class="logo-text">MD</span>
-            <span class="logo-dot"></span>
+    <div class="container-wide">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#home" class="brand brand--footer" aria-label="SLEDGE — back to top">
+            <span class="brand__mark">SLEDGE</span>
           </a>
-          <p>Muhammad Durrab – Creative Designer &amp; Video Editor. Crafting visuals that convert, captivate, and
-            inspire.</p>
-          <div class="social-links">
-            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social-link" aria-label="Behance"><i class="fab fa-behance"></i></a>
-            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          </div>
+          <p class="footer__tagline">Beyond the frame.</p>
+          <p class="footer__desc">Independent visual design, motion and digital artistry. Made with restraint, for
+            work that wants to be remembered.</p>
         </div>
-        <div class="footer-links-col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#services">Services</a></li>
-          </ul>
-        </div>
-        <div class="footer-links-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="#services">Thumbnail Design</a></li>
-            <li><a href="#services">Brand Identity</a></li>
-            <li><a href="#services">Social Media</a></li>
-            <li><a href="#services">Motion Graphics</a></li>
-            <li><a href="#services">Custom Content</a></li>
-          </ul>
-        </div>
-        <div class="footer-links-col">
-          <h4>Get In Touch</h4>
-          <ul>
-            <li><a href="#contact">Contact Me</a></li>
-            <li><a href="#testimonials">Reviews</a></li>
-            <li><a href="#">Fiverr Profile</a></li>
-            <li><a href="#">Upwork Profile</a></li>
-          </ul>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <span class="footer__label">Index</span>
+          <a href="#home">Home</a>
+          <a href="#tools">Tools</a>
+          <a href="#work">Work</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer__connect">
+          <span class="footer__label">Connect</span>
+          <a href="mailto:mhdurrabrehan@gmail.com">Email <span aria-hidden="true">↗</span></a>
+          <a href="https://youtube.com/@sledgex_vortx_edits?si=CzVMvuZgV530bT7f" target="_blank"
+            rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/tt_sledge/" target="_blank" rel="noopener noreferrer">Instagram
+            <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/muhammad-durrab-rehan-07b334328/" target="_blank"
+            rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="resume/Durrab%20Rehan%20cv.pdf" download="Durrab_Rehan_CV.pdf">Resume <span
+              aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2024 Muhammad Durrab. All rights reserved.</p>
-        <p>Crafted with <span class="heart">♥</span> and precision.</p>
+
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> SLEDGE / Muhammad Durrab. All rights reserved.</p>
+        <p>Designed beyond the frame.</p>
       </div>
     </div>
   </footer>
 
   <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
+    <span aria-hidden="true">↑</span>
   </a>
 
-  <!-- ============ INSTAGRAM MODAL ============ -->
-  <div class="portfolio-modal" id="instagramModal" role="dialog" aria-modal="true" aria-labelledby="instagramModalTitle"
-    tabindex="-1">
-    <div class="portfolio-modal__backdrop"></div>
-    <div class="portfolio-modal__panel portfolio-modal__panel--instagram">
-      <button class="portfolio-modal__close" id="instagramModalClose" aria-label="Close preview">
-        <i class="fas fa-times"></i>
-      </button>
-      <div class="portfolio-modal__img-wrap">
-        <img id="instagramModalImg" src="" alt="" />
+  <!-- ============ UNIFIED PROJECT VIEWER ============ -->
+  <div class="viewer" id="projectViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle"
+    aria-describedby="viewerDesc" aria-hidden="true">
+    <div class="viewer__backdrop" id="viewerBackdrop"></div>
+    <div class="viewer__panel" role="document">
+      <div class="viewer__bar">
+        <span class="viewer__brand">SLEDGE / Archive</span>
+        <span class="viewer__counter" id="viewerCounter" aria-live="polite">01 / 01</span>
+        <button class="viewer__close" id="viewerClose" type="button" aria-label="Close project viewer">×</button>
       </div>
-      <div class="portfolio-modal__info">
-        <span class="portfolio-modal__platform">
-          <i class="fab fa-instagram"></i> Instagram
-        </span>
-        <h3 class="portfolio-modal__title" id="instagramModalTitle"></h3>
-        <p class="portfolio-modal__desc" id="instagramModalDesc"></p>
-        <a id="instagramModalLink" class="btn-primary portfolio-modal__action" href="#" target="_blank"
-          rel="noopener noreferrer">
-          <i class="fab fa-instagram"></i> View on Instagram
-        </a>
-      </div>
-    </div>
-  </div>
 
-  <!-- ============ SHORTS MODAL ============ -->
-  <div class="portfolio-modal" id="shortsModal" role="dialog" aria-modal="true" aria-labelledby="shortsModalTitle"
-    tabindex="-1">
-    <div class="portfolio-modal__backdrop"></div>
-    <div class="portfolio-modal__panel portfolio-modal__panel--shorts">
-      <button class="portfolio-modal__close" id="shortsModalClose" aria-label="Close preview">
-        <i class="fas fa-times"></i>
-      </button>
-      <div class="portfolio-modal__video-wrap">
-        <video id="shortsModalVideo" muted playsinline preload="metadata" loop></video>
-        <button class="shorts-modal__play-btn" id="shortsPlayPauseBtn" aria-label="Play / Pause">
-          <i class="fas fa-pause"></i>
+      <div class="viewer__stage">
+        <button class="viewer__nav viewer__nav--prev" id="viewerPrev" type="button" aria-label="Previous project">
+          <span aria-hidden="true">←</span>
+        </button>
+
+        <div class="viewer__media" id="viewerMedia">
+          <img id="viewerImage" src="" alt="" />
+          <video id="viewerVideo" controls playsinline preload="metadata" hidden></video>
+        </div>
+
+        <button class="viewer__nav viewer__nav--next" id="viewerNext" type="button" aria-label="Next project">
+          <span aria-hidden="true">→</span>
         </button>
       </div>
-      <div class="portfolio-modal__info">
-        <span class="portfolio-modal__platform">
-          <i class="fab fa-youtube"></i> YouTube Shorts
-        </span>
-        <h3 class="portfolio-modal__title" id="shortsModalTitle"></h3>
-        <p class="portfolio-modal__desc" id="shortsModalDesc"></p>
-        <a id="shortsModalLink" class="btn-primary portfolio-modal__action portfolio-modal__action--yt" href="#"
-          target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-youtube"></i> Watch on YouTube
-        </a>
+
+      <div class="viewer__info">
+        <div>
+          <span class="viewer__cat" id="viewerCat"></span>
+          <h2 class="viewer__title" id="viewerTitle"></h2>
+        </div>
+        <p class="viewer__desc" id="viewerDesc"></p>
       </div>
     </div>
   </div>
