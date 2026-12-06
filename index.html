@@ -182,30 +182,57 @@
         <header class="section-head">
           <div class="section-head__meta">
             <span class="eyebrow">01 / Selected work</span>
-            <span class="section-head__note" id="workNote">The archive</span>
+            <span class="section-head__note" id="workNote"></span>
           </div>
-          <h2 class="section-title">The <em>work</em>, beyond the frame.</h2>
-          <p class="section-lede">A curated archive of thumbnails, social graphics, brand systems, motion and
-            short-form edits. Every piece is made to hold attention.</p>
+          <h2 class="section-title">Selected <em>work.</em></h2>
+          <p class="section-lede">A curated collection of visual experiments and creative projects.</p>
         </header>
 
-        <div class="filters" id="filters" role="group" aria-label="Filter work">
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All work
-            <span class="filter__count" data-count="all"></span></button>
-          <button class="filter" type="button" data-filter="thumbnails" aria-pressed="false">Thumbnails
-            <span class="filter__count" data-count="thumbnails"></span></button>
-          <button class="filter" type="button" data-filter="graphics" aria-pressed="false">Posters / Social
-            <span class="filter__count" data-count="graphics"></span></button>
-          <button class="filter" type="button" data-filter="branding" aria-pressed="false">Branding
-            <span class="filter__count" data-count="branding"></span></button>
-          <button class="filter" type="button" data-filter="motion" aria-pressed="false">Motion Graphics
-            <span class="filter__count" data-count="motion"></span></button>
-          <button class="filter" type="button" data-filter="video" aria-pressed="false">Video Editing
-            <span class="filter__count" data-count="video"></span></button>
+        <!-- Layer A · Typographic project index -->
+        <div class="index" id="projectIndex">
+          <ol class="index__list" id="indexList" aria-label="Selected project index"></ol>
+
+          <aside class="index__preview" id="indexPreview" aria-label="Selected project preview">
+            <div class="index__frame">
+              <img class="index__image" id="indexPreviewImg" alt="" loading="lazy" decoding="async" />
+              <div class="index__placeholder" id="indexPreviewPlaceholder" hidden>
+                <span class="index__placeholder-mark" aria-hidden="true"></span>
+                <span class="index__placeholder-type" id="indexPreviewType"></span>
+                <span class="index__placeholder-title" id="indexPreviewTitle"></span>
+              </div>
+              <span class="index__counter" id="indexCounter">01 / 01</span>
+            </div>
+            <div class="index__caption">
+              <span class="index__cat" id="indexPreviewCat"></span>
+              <button type="button" class="index__open" id="indexOpenBtn">Open project <span aria-hidden="true">↗</span></button>
+            </div>
+          </aside>
         </div>
 
-        <div class="work-grid" id="workGrid"></div>
-        <p class="sr-only" id="workStatus" role="status" aria-live="polite"></p>
+        <!-- Layer B · Digital exhibition wall -->
+        <div class="exhibition" id="exhibition">
+          <div class="exhibition__head">
+            <div>
+              <h3 class="exhibition__title">The <em>exhibition.</em></h3>
+              <p class="exhibition__lede">A representative selection across the disciplines — chosen for the wall, not ranked.</p>
+            </div>
+            <div class="exhibition__controls">
+              <span class="exhibition__progress" id="exhibitionProgress">01 / 01</span>
+              <button type="button" class="exhibition__btn" id="exhibitionPrev" aria-label="Previous artwork">←</button>
+              <button type="button" class="exhibition__btn" id="exhibitionNext" aria-label="Next artwork">→</button>
+            </div>
+          </div>
+          <div class="exhibition__viewport" id="exhibitionWall" tabindex="0" role="region"
+            aria-label="Exhibition artwork"></div>
+        </div>
+
+        <!-- Layer C · Complete archive entry -->
+        <div class="archive-cta">
+          <p class="archive-cta__text">The complete archive stays open when you want it.</p>
+          <button type="button" class="btn btn--ghost" id="openArchive">
+            Browse all projects <span class="archive-cta__count" id="archiveTotal"></span> <span aria-hidden="true">↗</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -573,6 +600,40 @@
   <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
     <span aria-hidden="true">↑</span>
   </a>
+
+  <!-- ============ COMPLETE ARCHIVE ============ -->
+  <div class="archive" id="archive" role="dialog" aria-modal="true" aria-labelledby="archiveTitle" aria-hidden="true">
+    <div class="archive__backdrop" id="archiveBackdrop"></div>
+    <div class="archive__panel">
+      <header class="archive__head">
+        <div>
+          <span class="eyebrow">Complete archive</span>
+          <h2 class="archive__title" id="archiveTitle">All <em>projects.</em></h2>
+        </div>
+        <button type="button" class="archive__close" id="archiveClose" aria-label="Close archive">×</button>
+      </header>
+
+      <div class="filters archive__filters" id="filters" role="group" aria-label="Filter projects">
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All work
+          <span class="filter__count" data-count="all"></span></button>
+        <button class="filter" type="button" data-filter="thumbnails" aria-pressed="false">Thumbnails
+          <span class="filter__count" data-count="thumbnails"></span></button>
+        <button class="filter" type="button" data-filter="graphics" aria-pressed="false">Posters / Social
+          <span class="filter__count" data-count="graphics"></span></button>
+        <button class="filter" type="button" data-filter="branding" aria-pressed="false">Branding
+          <span class="filter__count" data-count="branding"></span></button>
+        <button class="filter" type="button" data-filter="motion" aria-pressed="false">Motion Graphics
+          <span class="filter__count" data-count="motion"></span></button>
+        <button class="filter" type="button" data-filter="video" aria-pressed="false">Video Editing
+          <span class="filter__count" data-count="video"></span></button>
+      </div>
+
+      <div class="archive__body" id="archiveBody">
+        <div class="work-grid" id="archiveGrid"></div>
+        <p class="sr-only" id="archiveStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- ============ UNIFIED PROJECT VIEWER ============ -->
   <div class="viewer" id="projectViewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle"
