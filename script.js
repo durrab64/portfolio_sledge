@@ -632,6 +632,23 @@
     }
   ];
 
+  /* Curated selections resolve against the dataset by id - no duplicated records.
+     They are representative picks for variety of media and discipline, not a ranking. */
+  const itemById = (id) => portfolioData.find((item) => item.id === id);
+  const curate = (ids, fallbackCount) => {
+    const picked = ids.map(itemById).filter(Boolean);
+    return picked.length ? picked : portfolioData.slice(0, fallbackCount);
+  };
+
+  const indexItems = curate([
+    'arslan-ash', 'social-chuch', 'never-give-up', 'brand-2', 'resident-evil',
+    'shani-king', 'social-insta-2', 'speed-edit', 'brand-4', 'rabbi-1'
+  ], 10);
+
+  const exhibitionItems = curate([
+    'arslan-ash', 'brand-3', 'social-haris', 'wesker', 'never-give-up', 'claudio'
+  ], 6);
+
   const filterLabels = {
     all: 'All work',
     thumbnails: 'Thumbnails',
@@ -657,10 +674,15 @@
   }
 
   /* ============================================================
-     ARCHIVE RENDER
+     WORK · ARCHIVE + EXHIBITION + INDEX
      ============================================================ */
-  const workGrid = $('#workGrid');
-  const workStatus = $('#workStatus');
+  const archiveOverlay = $('#archive');
+  const archiveGrid = $('#archiveGrid');
+  const archiveStatus = $('#archiveStatus');
+  const archiveClose = $('#archiveClose');
+  const archiveBackdrop = $('#archiveBackdrop');
+  const archiveOpenBtn = $('#openArchive');
+  const archiveTotal = $('#archiveTotal');
   const workNote = $('#workNote');
   const filterButtons = $$('.filter');
   const thumbnailPattern = [7, 5, 6, 4, 4, 5, 7, 6, 6, 4, 4, 5, 7, 5, 6];
@@ -670,6 +692,8 @@
   let currentItems = [];
   let switchTimer = null;
   let cardObserver = null;
+  let archiveRendered = false;
+  let archiveTrigger = null;
 
   function getSpan(item, index) {
     if (item.type === 'video') return 3;
@@ -720,7 +744,7 @@
   }
 
   function observeCards() {
-    const cards = $$('.work-card', workGrid);
+    const cards = $$('.work-card', archiveGrid);
     if (!cards.length) return;
 
     if (!('IntersectionObserver' in window) || reduceMotion.matches) {
@@ -768,7 +792,7 @@
   }
 
   function bindCards() {
-    $$('.work-card', workGrid).forEach((card) => {
+    $$('.work-card', archiveGrid).forEach((card) => {
       const index = Number(card.dataset.index);
       const open = () => openViewer(currentItems, index, card);
 
@@ -785,36 +809,32 @@
     });
   }
 
-  function renderWork(filter) {
+  function renderArchive(filter) {
     currentFilter = filter;
     currentItems = getItemsForFilter(filter);
 
     if (cardObserver) cardObserver.disconnect();
 
-    workGrid.innerHTML = currentItems.length
+    archiveGrid.innerHTML = currentItems.length
       ? currentItems.map((item, index) => cardTemplate(item, index)).join('')
       : emptyTemplate(filter);
-    workGrid.setAttribute('aria-busy', 'false');
+    archiveGrid.setAttribute('aria-busy', 'false');
 
     bindCards();
     observeCards();
 
-    if (workStatus) {
-      workStatus.textContent = currentItems.length
+    if (archiveStatus) {
+      archiveStatus.textContent = currentItems.length
         ? `${currentItems.length} ${filter === 'all' ? 'works' : `${filterLabels[filter]} works`} shown.`
         : `No ${filterLabels[filter]} in the archive yet.`;
     }
 
-    if (workNote) {
-      workNote.textContent = filter === 'all' ? 'The archive' : filterLabels[filter];
-    }
-
-    const resetButton = $('[data-reset-filter]', workGrid);
+    const resetButton = $('[data-reset-filter]', archiveGrid);
     if (resetButton) resetButton.addEventListener('click', () => applyFilter('all'));
   }
 
   function applyFilter(filter) {
-    if (filter === currentFilter && workGrid.children.length) return;
+    if (filter === currentFilter && archiveGrid.children.length) return;
 
     filterButtons.forEach((button) => {
       const active = button.dataset.filter === filter;
@@ -825,15 +845,15 @@
     window.clearTimeout(switchTimer);
 
     if (reduceMotion.matches) {
-      renderWork(filter);
+      renderArchive(filter);
       return;
     }
 
-    workGrid.classList.add('is-switching');
-    workGrid.setAttribute('aria-busy', 'true');
+    archiveGrid.classList.add('is-switching');
+    archiveGrid.setAttribute('aria-busy', 'true');
     switchTimer = window.setTimeout(() => {
-      renderWork(filter);
-      window.requestAnimationFrame(() => workGrid.classList.remove('is-switching'));
+      renderArchive(filter);
+      window.requestAnimationFrame(() => archiveGrid.classList.remove('is-switching'));
     }, 200);
   }
 
@@ -841,8 +861,8 @@
     button.addEventListener('click', () => applyFilter(button.dataset.filter));
   });
 
-  if (workGrid) {
-    workGrid.addEventListener('error', (event) => {
+  if (archiveGrid) {
+    archiveGrid.addEventListener('error', (event) => {
       const image = event.target;
       if (image && image.tagName === 'IMG') {
         const frame = image.closest('.work-card__frame');
@@ -852,8 +872,294 @@
     }, true);
 
     updateCounts();
-    renderWork('all');
+
+    if (workNote) {
+      workNote.textContent = `${portfolioData.length} works · ${new Set(portfolioData.map((item) => item.filter)).size} disciplines`;
+    }
+    if (archiveTotal) {
+      archiveTotal.textContent = `(${portfolioData.length})`;
+    }
   }
+
+  /* ============================================================
+     WORK · ARCHIVE OVERLAY
+     ============================================================ */
+  const pageRegions = [$('#main'), $('.footer'), $('#nav')].filter(Boolean);
+
+  function syncScrollLock() {
+    const viewerOpen = typeof viewer !== 'undefined' && viewer && viewer.classList.contains('is-open');
+    const archiveOpen = archiveOverlay && archiveOverlay.classList.contains('is-open');
+    document.body.classList.toggle('is-locked', Boolean(viewerOpen || archiveOpen));
+  }
+
+  function trapFocus(event, container) {
+    const focusable = $$('button:not(:disabled), a[href], video[controls], input, select, textarea, [tabindex="0"]', container)
+      .filter((el) => !el.hidden && el.offsetParent !== null && !el.closest('[aria-hidden="true"]'));
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function openArchive(trigger) {
+    if (!archiveOverlay) return;
+    archiveTrigger = trigger || document.activeElement;
+
+    if (!archiveRendered) {
+      renderArchive('all');
+      archiveRendered = true;
+    }
+
+    archiveOverlay.classList.add('is-open');
+    archiveOverlay.setAttribute('aria-hidden', 'false');
+    pageRegions.forEach((region) => { region.inert = true; });
+    syncScrollLock();
+    if (archiveClose) archiveClose.focus({ preventScroll: true });
+
+    try {
+      history.pushState({ sledgeArchive: true }, '');
+    } catch (error) {
+      /* history may be unavailable in sandboxed contexts */
+    }
+  }
+
+  function closeArchive(fromHistory) {
+    if (!archiveOverlay || !archiveOverlay.classList.contains('is-open')) return;
+
+    archiveOverlay.classList.remove('is-open');
+    archiveOverlay.setAttribute('aria-hidden', 'true');
+    pageRegions.forEach((region) => { region.inert = false; });
+    syncScrollLock();
+
+    if (!fromHistory && history.state && history.state.sledgeArchive) {
+      history.back();
+    }
+
+    if (archiveTrigger && typeof archiveTrigger.focus === 'function') {
+      archiveTrigger.focus({ preventScroll: true });
+    }
+  }
+
+  window.addEventListener('popstate', () => {
+    if (archiveOverlay && archiveOverlay.classList.contains('is-open')) closeArchive(true);
+  });
+
+  if (archiveOpenBtn && archiveOverlay) {
+    archiveOpenBtn.addEventListener('click', () => openArchive(archiveOpenBtn));
+    if (archiveClose) archiveClose.addEventListener('click', () => closeArchive(false));
+    if (archiveBackdrop) archiveBackdrop.addEventListener('click', () => closeArchive(false));
+
+    archiveOverlay.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeArchive(false);
+      } else if (event.key === 'Tab') {
+        trapFocus(event, archiveOverlay);
+      }
+    });
+  }
+
+  /* ============================================================
+     WORK · TYPOGRAPHIC INDEX
+     ============================================================ */
+  const indexList = $('#indexList');
+  const indexPreviewImg = $('#indexPreviewImg');
+  const indexPlaceholder = $('#indexPreviewPlaceholder');
+  const indexPlaceholderType = $('#indexPreviewType');
+  const indexPlaceholderTitle = $('#indexPreviewTitle');
+  const indexCounter = $('#indexCounter');
+  const indexCat = $('#indexPreviewCat');
+  const indexOpenBtn = $('#indexOpenBtn');
+  const narrowViewport = window.matchMedia('(max-width: 900px)');
+
+  const itemTypeLabel = (item) => (item.type === 'video' ? 'Video' : 'Image');
+
+  let activeIndex = 0;
+  let indexRows = [];
+
+  function placeholderMarkup(item) {
+    return `<span class="index__placeholder-mark" aria-hidden="true"></span>
+      <span class="index__placeholder-type">${escapeHTML(item.label)} · ${itemTypeLabel(item)}</span>
+      <span class="index__placeholder-title">${escapeHTML(item.title)}</span>`;
+  }
+
+  function selectIndexItem(i) {
+    const item = indexItems[i];
+    if (!item) return;
+    activeIndex = i;
+
+    indexRows.forEach((row, j) => {
+      const active = j === i;
+      row.classList.toggle('is-active', active);
+      const button = $('.index-row__btn', row);
+      if (button) button.setAttribute('aria-pressed', String(active));
+    });
+
+    if (indexCounter) indexCounter.textContent = `${pad2(i + 1)} / ${pad2(indexItems.length)}`;
+    if (indexCat) indexCat.textContent = `${item.label} · ${itemTypeLabel(item)}`;
+    if (indexOpenBtn) indexOpenBtn.setAttribute('aria-label', `Open project: ${item.title}`);
+
+    if (item.type === 'video') {
+      if (indexPreviewImg) {
+        indexPreviewImg.hidden = true;
+        indexPreviewImg.removeAttribute('src');
+      }
+      if (indexPlaceholder) indexPlaceholder.hidden = false;
+      if (indexPlaceholderType) indexPlaceholderType.textContent = `${item.label} · Video`;
+      if (indexPlaceholderTitle) indexPlaceholderTitle.textContent = item.title;
+    } else {
+      if (indexPlaceholder) indexPlaceholder.hidden = true;
+      if (indexPreviewImg) {
+        indexPreviewImg.hidden = false;
+        if (indexPreviewImg.getAttribute('src') !== item.image) {
+          indexPreviewImg.src = item.image;
+          indexPreviewImg.alt = `${item.title} — ${item.label} by SLEDGE`;
+        }
+      }
+    }
+
+    const row = indexRows[i];
+    if (row && narrowViewport.matches) {
+      const inlineImg = $('.index-row__inline-media img', row);
+      if (inlineImg && !inlineImg.getAttribute('src')) inlineImg.src = inlineImg.dataset.src;
+    }
+  }
+
+  function renderIndex() {
+    if (!indexList) return;
+
+    indexList.innerHTML = indexItems.map((item, i) => {
+      const inlineMedia = item.type === 'video'
+        ? `<span class="index-row__inline-media">${placeholderMarkup(item)}</span>`
+        : `<span class="index-row__inline-media"><img alt="" loading="lazy" decoding="async" data-src="${item.image}" /></span>`;
+
+      return `<li class="index-row" data-index="${i}">
+        <button type="button" class="index-row__btn" aria-pressed="false">
+          <span class="index-row__num">${pad2(i + 1)}</span>
+          <span class="index-row__title">${escapeHTML(item.title)}</span>
+          <span class="index-row__meta">${escapeHTML(item.label)} · ${itemTypeLabel(item)}</span>
+          <span class="index-row__arrow" aria-hidden="true"></span>
+        </button>
+        <div class="index-row__inline">
+          ${inlineMedia}
+          <button type="button" class="index-row__open">Open project <span aria-hidden="true">↗</span></button>
+        </div>
+      </li>`;
+    }).join('');
+
+    indexRows = $$('.index-row', indexList);
+
+    indexRows.forEach((row, i) => {
+      const button = $('.index-row__btn', row);
+      const openButton = $('.index-row__open', row);
+
+      button.addEventListener('click', () => selectIndexItem(i));
+      button.addEventListener('mouseenter', () => selectIndexItem(i));
+      button.addEventListener('focus', () => selectIndexItem(i));
+      openButton.addEventListener('click', () => openViewer(indexItems, i, openButton));
+    });
+
+    if (indexOpenBtn) {
+      indexOpenBtn.addEventListener('click', () => openViewer(indexItems, activeIndex, indexOpenBtn));
+    }
+
+    selectIndexItem(0);
+  }
+
+  /* ============================================================
+     WORK · EXHIBITION WALL
+     ============================================================ */
+  const exhibitionWall = $('#exhibitionWall');
+  const exhibitionProgress = $('#exhibitionProgress');
+  const exhibitionPrev = $('#exhibitionPrev');
+  const exhibitionNext = $('#exhibitionNext');
+
+  let exhibitionActive = 0;
+
+  function updateExhibitionControls() {
+    if (exhibitionProgress) {
+      exhibitionProgress.textContent = `${pad2(exhibitionActive + 1)} / ${pad2(exhibitionItems.length)}`;
+    }
+    if (exhibitionPrev) exhibitionPrev.disabled = exhibitionActive <= 0;
+    if (exhibitionNext) exhibitionNext.disabled = exhibitionActive >= exhibitionItems.length - 1;
+  }
+
+  function nearestExhibitionPanel() {
+    const panels = $$('.panel', exhibitionWall);
+    const left = exhibitionWall.scrollLeft;
+    let best = 0;
+    let bestDistance = Infinity;
+    panels.forEach((panel, i) => {
+      const distance = Math.abs(panel.offsetLeft - left);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = i;
+      }
+    });
+    return best;
+  }
+
+  function goToExhibitionPanel(i) {
+    const panels = $$('.panel', exhibitionWall);
+    const panel = panels[i];
+    if (!panel) return;
+    exhibitionActive = i;
+    updateExhibitionControls();
+    exhibitionWall.scrollTo({
+      left: panel.offsetLeft,
+      behavior: reduceMotion.matches ? 'auto' : 'smooth'
+    });
+  }
+
+  function renderExhibition() {
+    if (!exhibitionWall) return;
+
+    exhibitionWall.innerHTML = exhibitionItems.map((item, i) => {
+      const media = item.type === 'video'
+        ? `<span class="panel__video"><span class="panel__play" aria-hidden="true"></span><span class="panel__video-label">Video edit</span></span>`
+        : `<img src="${item.image}" alt="" loading="lazy" decoding="async" />`;
+
+      return `<button type="button" class="panel" data-index="${i}" style="--ratio:${item.ratio}">
+        <span class="panel__frame">${media}<span class="panel__index">${pad2(i + 1)}</span></span>
+        <span class="panel__meta">
+          <span class="panel__title">${escapeHTML(item.title)}</span>
+          <span class="panel__cat">${escapeHTML(item.label)}</span>
+        </span>
+      </button>`;
+    }).join('');
+
+    $$('.panel', exhibitionWall).forEach((panel) => {
+      panel.addEventListener('click', () => openViewer(exhibitionItems, Number(panel.dataset.index), panel));
+    });
+
+    exhibitionWall.addEventListener('scroll', () => {
+      const i = nearestExhibitionPanel();
+      if (i !== exhibitionActive) {
+        exhibitionActive = i;
+        updateExhibitionControls();
+      }
+    }, { passive: true });
+
+    if (exhibitionPrev) {
+      exhibitionPrev.addEventListener('click', () => goToExhibitionPanel(Math.max(0, exhibitionActive - 1)));
+    }
+    if (exhibitionNext) {
+      exhibitionNext.addEventListener('click', () => goToExhibitionPanel(Math.min(exhibitionItems.length - 1, exhibitionActive + 1)));
+    }
+
+    updateExhibitionControls();
+  }
+
+  renderIndex();
+  renderExhibition();
 
   /* ============================================================
      UNIFIED PROJECT VIEWER
@@ -920,7 +1226,7 @@
 
     viewer.classList.add('is-open');
     viewer.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-locked');
+    syncScrollLock();
     viewerClose.focus();
   }
 
@@ -929,7 +1235,7 @@
     stopViewerVideo();
     viewer.classList.remove('is-open');
     viewer.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('is-locked');
+    syncScrollLock();
     document.body.style.paddingRight = '';
 
     if (lastFocused && typeof lastFocused.focus === 'function') {
@@ -941,26 +1247,6 @@
     if (viewerItems.length < 2) return;
     viewerIndex = (viewerIndex + direction + viewerItems.length) % viewerItems.length;
     populateViewer();
-  }
-
-  function focusableInViewer() {
-    return $$('button:not(:disabled), a[href], video[controls]', viewer)
-      .filter((element) => !element.hidden && element.offsetParent !== null);
-  }
-
-  function trapViewerFocus(event) {
-    const focusable = focusableInViewer();
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
   }
 
   if (viewer) {
@@ -982,7 +1268,7 @@
         event.preventDefault();
         stepViewer(1);
       } else if (event.key === 'Tab') {
-        trapViewerFocus(event);
+        trapFocus(event, viewer);
       }
     });
   }
